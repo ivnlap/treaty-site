@@ -1,6 +1,6 @@
 # Сайт Treaty
 
-Статический сайт: лендинг, политика конфиденциальности, поддержка, условия и файл настроек для приложения. Только HTML + CSS + один маленький скрипт, без сборщиков и внешних CDN, шрифт — системный (SF Pro). Тексты — на английском (рынок — США). Собран 09.12.2026, выложен 10.12.2026 — https://ivnlap.github.io/treaty-site/.
+Статический сайт: лендинг, политика конфиденциальности, поддержка, условия и файл настроек для приложения. Только HTML + CSS + один маленький скрипт, без сборщиков и внешних CDN, шрифт — системный (SF Pro). Тексты — на английском (рынок — США). Собран 09.12.2026, выложен 10.12.2026, с 11.12.2026 — на https://jointreaty.com/.
 
 ## Что где
 
@@ -42,25 +42,15 @@ python3 -I site/_tools/check_links.py            # все ссылки и яко
 <python с Pillow> -I site/_tools/make_images.py  # пересобрать картинки из app/Ritual/Snapshots и design/icons
 ```
 
-## Где сайт сейчас (выложен 10.12.2026)
+## Где сайт сейчас (домен с 11.12.2026)
 
-- Адрес: **https://ivnlap.github.io/treaty-site/** — политика `…/privacy.html`, поддержка `…/support.html`, условия `…/terms.html`, файл настроек `…/config.json`.
-- Репозиторий: https://github.com/ivnlap/treaty-site (публичный, ветка `main`, Pages — «Deploy from a branch», `/ (root)`, HTTPS включён).
-- В репозиторий кладём **только публикуемое** + `README.md` и `_config.yml`; `_ref` (снимки чужого сайта), `_shots`, `_tools` не загружаем.
-- Токен (`GITHUB_TOKEN` в `~/.bb/thread-storage/github.env`) может писать файлы (Contents) и Pages, но **не** Administration: создать репозиторий или включить / настроить Pages через API нельзя — это делает Иван руками.
+- Адрес: **https://jointreaty.com/** — политика `/privacy.html`, поддержка `/support.html`, условия `/terms.html`, файл настроек `/config.json`. `www.jointreaty.com` и `http://` ведут на `https://jointreaty.com/`; старый `ivnlap.github.io/treaty-site/…` переадресует сюда же (301).
+- Репозиторий: https://github.com/ivnlap/treaty-site (публичный, ветка `main`, Pages — «Deploy from a branch», `/ (root)`, файл `CNAME` = `jointreaty.com`, Enforce HTTPS включён; сертификат GitHub, продлевается сам).
+- Домен и DNS — Cloudflare (регистратор и DNS). Записи сайта: 4 × A `185.199.108–111.153`, 4 × AAAA `2606:50c0:8000–8003::153`, `www` CNAME `ivnlap.github.io` — все **DNS only** (без прокси Cloudflare, иначе GitHub не продлит сертификат).
+- Почта: Cloudflare Email Routing — `support@jointreaty.com` пересылается на Gmail Ивана (MX `route1–3.mx.cloudflare.net`, SPF, DKIM `cf2024-1._domainkey` — добавлены Cloudflare и закреплены). Отправки писем с домена нет (решение Ивана 11.12.2026).
+- В репозиторий кладём только публикуемое + `README.md`, `_config.yml`, `CNAME`; `_ref`, `_shots`, `_tools` не загружаем.
 
-### Как обновить сайт после правок в `site/`
-
-```sh
-set -a; . ~/.bb/thread-storage/github.env; set +a
-D=/tmp/treaty-site-publish; rm -rf "$D"
-B64=$(printf 'x-access-token:%s' "$GITHUB_TOKEN" | base64)
-git -c http.extraheader="Authorization: Basic $B64" clone -q https://github.com/ivnlap/treaty-site.git "$D"
-rsync -a --delete --exclude .git --exclude _ref --exclude _shots --exclude _tools --exclude .DS_Store site/ "$D/"
-cd "$D" && git add -A && git -c user.name="Ivan Lapa" -c user.email="ivnlap@users.noreply.github.com" commit -m "…" \
-  && git -c http.extraheader="Authorization: Basic $B64" push -q origin main
-```
-Сборка Pages — 30–60 с; статус: `GET /repos/ivnlap/treaty-site/pages/builds/latest`.
+Как обновить сайт: склонировать репозиторий, скопировать в него содержимое `site/` (`rsync -a --delete --exclude .git --exclude _ref --exclude _shots --exclude _tools`), закоммитить, отправить в `main`; Pages пересобирается за 30–60 с.
 
 ## Выложить на GitHub Pages (шаги для Ивана)
 
