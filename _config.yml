@@ -1,0 +1,7 @@
+# Настройки GitHub Pages (Jekyll). Нужны только чтобы служебные файлы не попали на сайт.
+# Папки, начинающиеся с «_» (_ref, _shots, _tools), Jekyll и так не публикует.
+exclude:
+  - README.md
+  - _ref
+  - _shots
+  - _tools
