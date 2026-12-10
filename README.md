@@ -1,6 +1,6 @@
 # Сайт Treaty
 
-Статический сайт: лендинг, политика конфиденциальности, поддержка, условия и файл настроек для приложения. Только HTML + CSS + один маленький скрипт, без сборщиков и внешних CDN, шрифт — системный (SF Pro). Тексты — на английском (рынок — США). Собран 09.12.2026, ещё не выложен.
+Статический сайт: лендинг, политика конфиденциальности, поддержка, условия и файл настроек для приложения. Только HTML + CSS + один маленький скрипт, без сборщиков и внешних CDN, шрифт — системный (SF Pro). Тексты — на английском (рынок — США). Собран 09.12.2026, выложен 10.12.2026 — https://ivnlap.github.io/treaty-site/.
 
 ## Что где
 
@@ -41,6 +41,26 @@ python3 -I site/_tools/check_links.py            # все ссылки и яко
 <python с Pillow> -I site/_tools/shots.py        # снимки в site/_shots/
 <python с Pillow> -I site/_tools/make_images.py  # пересобрать картинки из app/Ritual/Snapshots и design/icons
 ```
+
+## Где сайт сейчас (выложен 10.12.2026)
+
+- Адрес: **https://ivnlap.github.io/treaty-site/** — политика `…/privacy.html`, поддержка `…/support.html`, условия `…/terms.html`, файл настроек `…/config.json`.
+- Репозиторий: https://github.com/ivnlap/treaty-site (публичный, ветка `main`, Pages — «Deploy from a branch», `/ (root)`, HTTPS включён).
+- В репозиторий кладём **только публикуемое** + `README.md` и `_config.yml`; `_ref` (снимки чужого сайта), `_shots`, `_tools` не загружаем.
+- Токен (`GITHUB_TOKEN` в `~/.bb/thread-storage/github.env`) может писать файлы (Contents) и Pages, но **не** Administration: создать репозиторий или включить / настроить Pages через API нельзя — это делает Иван руками.
+
+### Как обновить сайт после правок в `site/`
+
+```sh
+set -a; . ~/.bb/thread-storage/github.env; set +a
+D=/tmp/treaty-site-publish; rm -rf "$D"
+B64=$(printf 'x-access-token:%s' "$GITHUB_TOKEN" | base64)
+git -c http.extraheader="Authorization: Basic $B64" clone -q https://github.com/ivnlap/treaty-site.git "$D"
+rsync -a --delete --exclude .git --exclude _ref --exclude _shots --exclude _tools --exclude .DS_Store site/ "$D/"
+cd "$D" && git add -A && git -c user.name="Ivan Lapa" -c user.email="ivnlap@users.noreply.github.com" commit -m "…" \
+  && git -c http.extraheader="Authorization: Basic $B64" push -q origin main
+```
+Сборка Pages — 30–60 с; статус: `GET /repos/ivnlap/treaty-site/pages/builds/latest`.
 
 ## Выложить на GitHub Pages (шаги для Ивана)
 
