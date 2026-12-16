@@ -5,3 +5,4 @@ exclude:
   - _ref
   - _shots
   - _tools
+  - compare.html

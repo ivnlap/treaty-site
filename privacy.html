@@ -9,7 +9,12 @@
 <meta name="color-scheme" content="dark">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Treaty">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ru_RU">
 <link rel="canonical" href="https://jointreaty.com/privacy.html">
+<link rel="alternate" hreflang="en" href="https://jointreaty.com/privacy.html">
+<link rel="alternate" hreflang="ru" href="https://jointreaty.com/ru/privacy.html">
+<link rel="alternate" hreflang="x-default" href="https://jointreaty.com/privacy.html">
 <meta property="og:url" content="https://jointreaty.com/privacy.html">
 <meta property="og:title" content="Treaty Privacy Policy">
 <meta property="og:description" content="No account. No servers of our own. Your data stays on your iPhone.">
@@ -28,11 +33,12 @@
     <a class="brand" href="./" aria-label="Treaty home"><img src="assets/img/icon-256.webp" width="32" height="32" alt="">Treaty</a>
     <nav class="links" aria-label="Main">
       <a href="./#how">How it works</a>
-      <a href="./#pricing">Pricing</a>
+      <a href="./#free">Free</a>
       <a href="./#faq">FAQ</a>
       <a href="support.html">Support</a>
       <a href="privacy.html" aria-current="page">Privacy</a>
     </nav>
+    <nav class="lang" aria-label="Language"><span class="cur" aria-current="true">EN</span><i aria-hidden="true">·</i><a href="ru/privacy.html" hreflang="ru" lang="ru" title="Русский">RU</a></nav>
     <a class="btn btn-white" href="./#download"><span>Coming soon<span class="long"> to iPhone</span></span></a>
   </div>
 </header>
@@ -41,7 +47,7 @@
   <div class="doc">
     <p class="crumbs"><a href="./">Home</a> / Privacy</p>
     <h1>Privacy Policy</h1>
-    <p class="updated">Last updated: December 13, 2026</p>
+    <p class="updated">Last updated: December 15, 2026</p>
     <p class="intro">Treaty is built so that your data stays with you. There is no account and no server of our own. This page explains exactly what the app touches, where it lives and how to delete it.</p>
   </div>
 
@@ -54,7 +60,6 @@
         <li><a href="#screen-time">Screen Time</a></li>
         <li><a href="#health">Apple Health</a></li>
         <li><a href="#icloud">iCloud backup</a></li>
-        <li><a href="#purchases">Purchases</a></li>
         <li><a href="#analytics">Anonymous usage stats</a></li>
         <li><a href="#network">Other connections</a></li>
         <li><a href="#never">What we never do</a></li>
@@ -74,7 +79,7 @@
           <li><strong>We can’t see which apps you lock.</strong> Apple’s Screen Time gives Treaty anonymous tokens instead of app names, and your selection never leaves your phone.</li>
           <li><strong>Apple Health data stays on your iPhone.</strong> Treaty only reads steps, workouts and mindful minutes for the habits you choose. It never writes to Health and never uploads these numbers — not to us, not to iCloud.</li>
           <li><strong>Anonymous usage stats are opt-in.</strong> They are off until you turn on “Share anonymous usage stats”. They never include Health data, app names or anything you type.</li>
-          <li><strong>No ads, no tracking, no selling.</strong> Purchases go through Apple; we never see your payment details.</li>
+          <li><strong>No ads, no tracking, no selling.</strong> Treaty has no in-app purchases and never asks for payment details.</li>
         </ul>
       </div>
 
@@ -92,7 +97,6 @@
             <tr><td>The apps you chose to lock (Screen Time tokens)</td><td>Your iPhone only — never in the iCloud backup</td><td>Only you. Treaty itself receives tokens, not names</td></tr>
             <tr><td>Screen time per app (shown in Stats)</td><td>Calculated and shown by iOS inside a sealed Apple extension</td><td>Only you. The numbers can’t leave that extension</td></tr>
             <tr><td>Apple Health readings: steps, workout minutes, mindful minutes</td><td>Your iPhone only — never in the iCloud backup</td><td>Only you</td></tr>
-            <tr><td>Your Pro purchase</td><td>Apple’s App Store</td><td>You and Apple</td></tr>
             <tr><td>Anonymous usage events — only if you opt in</td><td>Aptabase, our analytics provider</td><td>Us, as anonymous totals</td></tr>
           </tbody>
         </table>
@@ -122,12 +126,9 @@
       <h2 id="icloud">iCloud backup</h2>
       <p>Treaty can keep a backup copy in your own private iCloud database, so you can restore your habits and history after reinstalling or on a new iPhone. It is stored in your iCloud account under Apple’s terms; we have no access to it. The backup contains your habits, blocks (without the selected apps), settings, wallet and daily history — but not Apple Health readings and not your Screen Time selection. If iCloud is off, Treaty works the same; nothing is backed up.</p>
 
-      <h2 id="purchases">Purchases</h2>
-      <p>Treaty Pro is a one-time in-app purchase processed by Apple. We never receive your name, email address or payment details. Treaty asks the App Store on your iPhone whether Pro has been bought, so it can unlock Pro features and restore them with “Restore purchases”. Apple may share anonymous sales reports with us, as it does with all developers.</p>
-
       <h2 id="analytics">Anonymous usage stats</h2>
       <p>To find out where Treaty is confusing or broken, we use <strong>Aptabase</strong>, a privacy-focused analytics service. It is <strong>off by default</strong> and runs only if you turn on “Share anonymous usage stats” at the end of setup or in Treaty’s Settings. You can turn it off at any time.</p>
-      <p>When it’s on, Treaty sends short event messages, such as: a setup step was completed or skipped, a permission was declined, a habit of a certain type (Health, timer or manual) was done, minutes were spent (the amount and whether from the shield or the app), blocking was paused, the day closed (whether minutes reset or rolled over), the Pro screen was opened and from where, Pro was bought, “Fix blocking” was used, and counts of technical errors. Each event comes with basic technical details: app version, iOS version, device model and language. Aptabase also works out your approximate country and region from the connection; your IP address itself is not stored.</p>
+      <p>When it’s on, Treaty sends short event messages, such as: a setup step was completed or skipped, a permission was declined, a habit of a certain type (Health, timer or manual) was done, minutes were spent (the amount and whether from the shield or the app), blocking was paused, the day closed (whether minutes reset or rolled over), “Fix blocking” was used, and counts of technical errors. Each event comes with basic technical details: app version, iOS version, device model and language. Aptabase also works out your approximate country and region from the connection; your IP address itself is not stored.</p>
       <p>These events <strong>never</strong> include Apple Health readings or anything derived from them, the names of locked apps, the names of your habits, or any text you type. Aptabase doesn’t use a persistent identifier, so events are not linked to you or to each other across sessions, and they are never used for advertising or to track you across other apps and websites. Because of this, Treaty doesn’t show Apple’s “Allow Tracking” prompt.</p>
       <h3>Crash reports</h3>
       <p>If you’ve chosen to share analytics with app developers in iPhone Settings → Privacy &amp; Security → Analytics &amp; Improvements, Apple may send us anonymous crash reports and diagnostics. This is controlled by Apple and by you.</p>
@@ -186,5 +187,6 @@
     <p class="legal">Apple, iPhone, Apple Watch, Apple Health, Screen Time, iCloud and App Store are trademarks of Apple Inc. Treaty is not affiliated with or endorsed by Apple. Treaty is not a medical product.</p>
   </div>
 </footer>
+<script src="assets/site.js" defer></script>
 </body>
 </html>
